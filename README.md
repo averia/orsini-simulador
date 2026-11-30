@@ -2,6 +2,8 @@
 
 Simulador en el navegador y app local de grabación para la **Orsini**, una placa con ATmega328P a 16 MHz, MIDI in/out/thru, DAC MCP4921, 6 potenciómetros y 5 pulsadores, de Guillem Bayo y Albert Mol.
 
+**[Abrir el simulador online](https://averia.github.io/orsini-simulador/)**: solo simulación; para grabar la placa hace falta la app local.
+
 El hardware original está en [averia/Orsini](https://github.com/averia/Orsini).
 
 ## Qué hay
