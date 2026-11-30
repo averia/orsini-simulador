@@ -1,0 +1,11 @@
+{
+  "name": "midi_solenoide",
+  "order": 15,
+  "engine": "sol",
+  "warning": "Pone como salida los pines 2 a 13, incluidos los de los pulsadores (2-6). No aprietes ningun pulsador mientras corre.",
+  "changes": [
+    "include <MIDI.h> cambiado por \"MIDI.h\""
+  ],
+  "flash": 4158,
+  "ram": 770
+}

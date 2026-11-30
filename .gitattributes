@@ -1,0 +1,5 @@
+*.bat text eol=crlf
+*.hex text eol=lf
+*.zip binary
+*.pdf binary
+*.JPG binary

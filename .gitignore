@@ -1,0 +1,7 @@
+app/backups/
+__pycache__/
+simulador/data.json
+._*
+Icon?
+.DS_Store
+desktop.ini

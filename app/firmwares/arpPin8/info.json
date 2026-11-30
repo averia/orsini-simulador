@@ -1,0 +1,14 @@
+{
+  "name": "Arpegio con reloj en el pin 8",
+  "order": 2,
+  "engine": "arpPin8",
+  "warning": null,
+  "changes": [
+    "include <Bounce.h> cambiado por \"Bounce.h\"",
+    "include <MIDI.h> cambiado por \"MIDI.h\"",
+    "include <Part.h> cambiado por \"Part.h\"",
+    "libreria Bounce sustituida por app/compat/Bounce.h"
+  ],
+  "flash": 9072,
+  "ram": 1836
+}

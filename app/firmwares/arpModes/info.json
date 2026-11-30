@@ -1,0 +1,14 @@
+{
+  "name": "Arpegio con modos",
+  "order": 4,
+  "engine": "arpModes",
+  "warning": null,
+  "changes": [
+    "include <Bounce.h> cambiado por \"Bounce.h\"",
+    "include <MIDI.h> cambiado por \"MIDI.h\"",
+    "include <Part.h> cambiado por \"Part.h\"",
+    "libreria Bounce sustituida por app/compat/Bounce.h"
+  ],
+  "flash": 10420,
+  "ram": 1526
+}

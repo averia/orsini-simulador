@@ -1,0 +1,13 @@
+{
+  "name": "Caja de ritmos para servos",
+  "order": 6,
+  "engine": "drumServo",
+  "warning": null,
+  "changes": [
+    "include <Bounce.h> cambiado por \"Bounce.h\"",
+    "include <MIDIOLD.h> cambiado por \"MIDI.h\"",
+    "libreria Bounce sustituida por app/compat/Bounce.h"
+  ],
+  "flash": 10692,
+  "ram": 1759
+}

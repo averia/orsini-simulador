@@ -1,0 +1,11 @@
+{
+  "name": "MidiVox 1 V/oct v3",
+  "order": 13,
+  "engine": "cv",
+  "warning": "Usa los pines 4 y 5 como gate y el 4 esta en ALTO en reposo: no aprietes los pulsadores de los pines 4 y 5.",
+  "changes": [
+    "libreria Midi (Twillman) sustituida por app/compat/Midi.h"
+  ],
+  "flash": 2498,
+  "ram": 220
+}

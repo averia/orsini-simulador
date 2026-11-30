@@ -1,0 +1,12 @@
+{
+  "name": "bounce_change",
+  "order": 16,
+  "engine": "bounce",
+  "warning": null,
+  "changes": [
+    "include <Bounce.h> cambiado por \"Bounce.h\"",
+    "libreria Bounce sustituida por app/compat/Bounce.h"
+  ],
+  "flash": 1226,
+  "ram": 22
+}

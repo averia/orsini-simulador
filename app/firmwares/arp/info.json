@@ -1,0 +1,12 @@
+{
+  "name": "ORSINI ARPEGIO (carpeta)",
+  "order": 1,
+  "engine": "arp",
+  "warning": null,
+  "changes": [
+    "include <Bounce2.h> cambiado por \"Bounce.h\"",
+    "libreria Bounce sustituida por app/compat/Bounce.h"
+  ],
+  "flash": 9020,
+  "ram": 1835
+}

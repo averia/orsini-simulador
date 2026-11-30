@@ -1,0 +1,9 @@
+{
+  "name": "Piano aleatorio, copia (1)",
+  "order": 8,
+  "engine": "rnd1",
+  "warning": "El pin 3 es salida de reloj: no aprietes el pulsador del pin 3 mientras corre.",
+  "changes": [],
+  "flash": 4958,
+  "ram": 1604
+}

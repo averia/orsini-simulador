@@ -1,0 +1,16 @@
+{
+  "name": "MidiVox Orsini: sintetizador",
+  "order": 12,
+  "engine": "synth",
+  "warning": null,
+  "changes": [
+    "include <wiring.h> cambiado por <Arduino.h>",
+    "definido prog_uint8_t, que las versiones actuales de avr-libc ya no traen",
+    "include <Bounce.h> cambiado por \"Bounce.h\"",
+    "include <Midi.h> cambiado por \"Midi.h\"",
+    "libreria Bounce sustituida por app/compat/Bounce.h",
+    "libreria Midi (Twillman) sustituida por app/compat/Midi.h"
+  ],
+  "flash": 10892,
+  "ram": 472
+}

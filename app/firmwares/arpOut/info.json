@@ -1,0 +1,14 @@
+{
+  "name": "Arpegio con salida de reloj MIDI",
+  "order": 3,
+  "engine": "arpOut",
+  "warning": null,
+  "changes": [
+    "include <Bounce.h> cambiado por \"Bounce.h\"",
+    "include <MIDI.h> cambiado por \"MIDI.h\"",
+    "include <Part.h> cambiado por \"Part.h\"",
+    "libreria Bounce sustituida por app/compat/Bounce.h"
+  ],
+  "flash": 9136,
+  "ram": 1836
+}

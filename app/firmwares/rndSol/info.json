@@ -1,0 +1,9 @@
+{
+  "name": "Piano aleatorio para solenoides",
+  "order": 10,
+  "engine": "rndSol",
+  "warning": "El pin 3 es salida de reloj: no aprietes el pulsador del pin 3 mientras corre.",
+  "changes": [],
+  "flash": 4996,
+  "ram": 1608
+}

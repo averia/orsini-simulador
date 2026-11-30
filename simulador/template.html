@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador ORSINI</title>
+<style>
+:root{--bg:#e9edef;--panel:#f8fafa;--panel2:#eef2f3;--fg:#182126;--muted:#56646c;--line:#c9d2d6;--accent:#0b6e75;--accent-fg:#fff;--scope-bg:#0e1a1d;--scope-line:#58e0c4;--scope-grid:#21373b;--warn:#b4540a;
+--f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;--f-body:"Inter","Segoe UI",system-ui,sans-serif;--f-mono:"JetBrains Mono",Consolas,ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1517;--panel:#192125;--panel2:#141b1e;--fg:#e3eaed;--muted:#93a3ab;--line:#2c3a40;--accent:#4fd1c5;--accent-fg:#06201e;--scope-bg:#071113;--scope-grid:#18292d;--warn:#f0a35e;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-body);padding:20px 16px 40px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--f-display);margin:0}h1{font-size:28px}h2{font-size:17px;margin-bottom:10px}h3{font-size:14px;margin:12px 0 6px}
+p{margin:0 0 8px}.muted{color:var(--muted)}.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+select{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
+#fwSel{min-width:min(420px,100%);font-weight:600}
+#module{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+#module .knob{cursor:ns-resize}#module .btn{cursor:pointer}#module text{font-family:var(--f-mono)}
+.potrow{display:grid;grid-template-columns:34px minmax(0,150px) minmax(0,1fr) 44px;gap:8px;align-items:center;margin-bottom:4px}
+.potrow input{width:100%;accent-color:var(--accent)}.potrow span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hw{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.hw button{text-align:left;line-height:1.3;touch-action:none;user-select:none}.hw small{display:block;color:var(--muted);font-size:11px}.hw button.on small{color:inherit}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;margin:0}dt{color:var(--muted)}dd{margin:0;font-family:var(--f-mono);font-size:13px;overflow-wrap:anywhere}
+canvas{width:100%;height:170px;background:var(--scope-bg);border-radius:8px;display:block}
+#monitor{height:150px;overflow:auto;font:12px/1.5 var(--f-mono);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;white-space:pre}
+.keys{display:flex;height:84px;position:relative;touch-action:none;user-select:none}
+.key{flex:1;border:1px solid #222;background:#fff;color:#333;border-radius:0 0 4px 4px;padding:0;font-size:10px;display:flex;align-items:flex-end;justify-content:center}
+.key.black{background:#222;color:#ddd;height:58%;flex:0 0 4.2%;margin:0 -2.1%;z-index:2}
+.key.held{background:var(--accent)}
+.pads{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.pads button{padding:8px 0;touch-action:none;user-select:none}
+.rig{display:flex;flex-wrap:wrap;gap:10px}
+.unit{width:78px;text-align:center;font:11px var(--f-mono);color:var(--muted)}
+.unit svg{width:78px;height:70px;display:block}
+.warn{color:var(--warn)}
+ul{margin:4px 0;padding-left:20px}
+.codewrap{display:grid;grid-template-columns:290px minmax(0,1fr);gap:12px}
+@media(max-width:860px){.codewrap{grid-template-columns:minmax(0,1fr)}}
+#tree{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:6px}
+#tree h3{margin:8px 4px 2px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+#tree button{display:block;width:100%;text-align:left;border:0;background:none;font:12px var(--f-mono);padding:3px 8px;overflow-wrap:anywhere}
+#tree button.on{background:var(--accent);color:var(--accent-fg)}
+#code{max-height:580px;overflow:auto;background:var(--scope-bg);color:#d5e4e2;border-radius:8px;padding:10px 0;font:12px/1.55 var(--f-mono);margin:0;counter-reset:l;tab-size:4}
+#code span.ln{display:block;white-space:pre;padding-right:12px}
+#code span.ln::before{counter-increment:l;content:counter(l);display:inline-block;width:4.2em;padding-right:1em;text-align:right;color:#5c7d7a;user-select:none}
+#code .c{color:#7e9c98}#code .s{color:#f2c27b}#code .k{color:#6cc8ff}#code .p{color:#d59cff}#code .n{color:#9fe58f}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.tbl{overflow-x:auto}
+#progLog{max-height:220px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px;font:11px/1.45 var(--f-mono);white-space:pre-wrap}.ok{color:var(--accent)}.err{color:var(--warn)}details{margin-top:8px}summary{cursor:pointer}input[type=text]{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+img.photo{max-width:100%;border-radius:8px;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Simulador ORSINI</h1><p class="muted">La placa Orsini (ATmega328P, MIDI in/out/thru, DAC MCP4921, 6 pots, 5 pulsadores) con una réplica en JavaScript de cada sketch de la carpeta.</p></div>
+  <div class="row"><button id="audioBtn">Activar sonido</button><label>Volumen <input type="range" id="vol" min="0" max="100" value="50"></label></div>
+</header>
+
+<section class="panel">
+  <h2>Sketch cargado</h2>
+  <div class="row"><select id="fwSel" aria-label="Sketch"></select><button id="resetBtn">Reiniciar</button><button id="seeCode">Ver su código</button><button id="goFlash">Grabarlo en la placa</button></div>
+  <p id="fwDesc" style="margin-top:10px"></p>
+  <ul id="fwNotes" class="muted"></ul>
+</section>
+
+<div class="grid">
+  <div class="col">
+    <section class="panel"><h2>Módulo</h2><svg id="module" viewBox="1225 232 905 945" role="img" aria-label="Placa Orsini"></svg>
+      <p class="muted" style="margin-top:8px">Arrastra los potenciómetros arriba o abajo (también la rueda). Teclas 1–5 para los pulsadores de pin 2 a pin 6, R para el botón del pin 6 mantenido.</p></section>
+    <section class="panel"><h2>Estado interno</h2><dl id="state"></dl></section>
+    <section class="panel" id="rigPanel" hidden><h2 id="rigTitle">Mecánica</h2><div class="rig" id="rig"></div></section>
+  </div>
+  <div class="col">
+    <section class="panel"><h2>Potenciómetros</h2><div id="pots"></div><h3>Pulsadores</h3><div class="hw" id="hwBtns"></div>
+      <label class="row" style="margin-top:8px"><input type="checkbox" id="latch"> Enclavar pulsadores (para mantener SHIFT con el ratón)</label></section>
+    <section class="panel"><h2>Salida</h2><canvas id="scope" width="900" height="260"></canvas><p class="muted" id="scopeCap" style="margin-top:6px"></p></section>
+    <section class="panel"><h2>Reloj MIDI externo</h2>
+      <div class="row"><button id="clkBtn">Arrancar reloj</button><button id="startBtn">Enviar Start</button>
+      <label>BPM <input type="range" id="bpm" min="40" max="240" value="110"></label><span class="mono" id="bpmVal">110</span>
+      <label>Entra por <select id="clkDest"><option value="midi">MIDI IN</option><option value="pin8">jack del pin 8</option></select></label></div>
+      <p class="muted" id="clkHint" style="margin-top:6px"></p></section>
+    <section class="panel"><h2>MIDI IN</h2>
+      <div class="row" style="margin-bottom:8px"><label>Canal <select id="chan"></select></label><button id="panic">Soltar todo</button><button id="demoBtn">Tocar secuencia de prueba</button></div>
+      <div class="keys" id="keys"></div>
+      <h3>Notas 35–46 (percusión)</h3><div class="pads" id="pads"></div>
+      <div id="ccBox"><h3>CC y pitch bend</h3><div class="row"><label>CC <select id="ccNum"></select></label><input type="range" id="ccVal" min="0" max="127" value="64" aria-label="Valor CC"><label>Bend <input type="range" id="bend" min="0" max="16383" value="8192"></label></div></div></section>
+    <section class="panel"><h2>Monitor MIDI OUT</h2><div id="monitor" aria-live="off"></div>
+      <div class="row" style="margin-top:8px"><button id="clearMon">Borrar</button>
+      <label>Conectar la salida a <select id="chain"><option value="">nada</option><option value="six">Orsini con midi_servos</option><option value="sol">Orsini con midi_solenoide</option><option value="pca">Placa con servo_midi (PCA9685)</option></select></label></div>
+      <div class="row" style="margin-top:8px"><button id="webmidiBtn">Usar MIDI real</button><select id="wmIn" hidden aria-label="Entrada MIDI real"></select><select id="wmOut" hidden aria-label="Salida MIDI real"></select><span class="muted" id="wmMsg"></span></div></section>
+  </div>
+</div>
+
+<section class="panel" id="progPanel">
+  <h2>Grabar en la placa <small class="muted" id="progState" style="font:400 12px var(--f-body)">comprobando la app local…</small></h2>
+  <div class="grid">
+    <div>
+      <div class="row"><label>Firmware <select id="flashFw"></select></label></div>
+      <p class="muted" id="fwInfo" style="margin-top:8px"></p>
+      <p class="warn" id="fwWarn"></p>
+      <details id="fwChangesBox"><summary>Cambios hechos para compilarlo</summary><ul id="fwChanges" class="muted"></ul></details>
+      <details><summary>Añadir un firmware (.hex)</summary><div class="row" style="margin-top:8px"><input type="text" id="addName" placeholder="Nombre" maxlength="60" aria-label="Nombre del firmware"><input type="file" id="addFile" accept=".hex" aria-label="Archivo HEX"><button id="addBtn">Guardar en la app</button></div></details>
+    </div>
+    <div>
+      <div class="row"><label>Programador <select id="pgm"><option value="atmelice">Atmel-ICE (ISP)</option><option value="avrisp2">AVRISP mkII</option></select></label>
+        <span class="mono">ATmega328P</span><label>Reloj ISP <select id="isp"><option value="slow">Lento y seguro (125 kHz)</option><option value="fast">Normal</option></select></label></div>
+      <p style="margin-top:8px"><label><input type="checkbox" id="backup" checked> Guardar antes una copia de lo que hay en el chip</label></p>
+      <div class="row"><button id="detectBtn">Detectar chip</button><button class="on" id="flashBtn">Grabar en la placa</button></div>
+      <div id="flashConfirm" hidden style="margin-top:8px"><p id="flashAsk"></p><div class="row"><button class="on" id="flashYes">Sí, grabar</button><button id="flashNo">Cancelar</button></div></div>
+      <p id="progMsg" role="status" style="margin-top:8px"></p>
+      <pre id="progLog" hidden></pre>
+      <details><summary>Fusibles (solo chips nuevos)</summary>
+        <p class="muted">Escribe <span class="mono">lfuse 0xFF · hfuse 0xD9 · efuse 0xFD</span>: cristal de 16 MHz, sin bootloader y detección de caída de tensión a 2,7 V. Un chip de fábrica va a 1 MHz y necesita esto una vez. Sin un cristal que funcione, el chip dejará de responder por ISP.</p>
+        <p><label><input type="checkbox" id="resonator"> El cristal de 16 MHz y sus condensadores de 22p están soldados</label></p>
+        <button id="fuseBtn">Escribir fusibles</button>
+        <div id="fuseConfirm" hidden style="margin-top:8px"><p>Se van a cambiar los fusibles del chip conectado.</p><div class="row"><button class="on" id="fuseYes">Sí, escribirlos</button><button id="fuseNo">Cancelar</button></div></div></details>
+      <details open><summary>Antes de grabar</summary><ul class="muted">
+        <li>Alimenta la placa Orsini: ni el Atmel-ICE ni el AVRISP mkII le dan corriente.</li>
+        <li>Conecta el cable de 6 pines a JP1 (ICSP) respetando el pin 1 (pin 12, MISO). En el Atmel-ICE usa el puerto AVR, no el SAM.</li>
+        <li>La grabación borra lo que haya en el chip, incluido el bootloader si lo tenía.</li>
+        <li>En Windows, el AVRISP mkII necesita un driver que avrdude pueda abrir (libusb o WinUSB). El Atmel-ICE normalmente funciona sin instalar nada.</li></ul></details>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="codeSec"><h2>Código</h2>
+  <div class="row" style="margin-bottom:8px"><input type="search" id="search" placeholder="Buscar en todos los archivos" style="background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:240px"><span class="muted" id="searchMsg"></span></div>
+  <div class="codewrap"><nav id="tree"></nav><div style="min-width:0"><div class="row" style="justify-content:space-between;margin-bottom:6px"><strong class="mono" id="fileName"></strong><span class="row"><button id="copyBtn">Copiar</button><button id="saveBtn">Descargar</button></span></div><pre id="code"></pre></div></div>
+</section>
+
+<div class="grid">
+  <section class="panel"><h2>La placa</h2><img class="photo" alt="Dos placas Orsini montadas" src="__PHOTO__">
+    <h3>Pines</h3><div class="tbl"><table>
+    <tr><th>Pin</th><th>Uso en la placa</th></tr>
+    <tr><td class="mono">0 / 1</td><td>MIDI IN (6N138) y THRU / MIDI OUT</td></tr>
+    <tr><td class="mono">2, 3, 4, 5</td><td>Pulsadores SW1–SW4, con pull-up de 10k (apretado = LOW)</td></tr>
+    <tr><td class="mono">6</td><td>Pulsador SW5, con pull-up de 10k</td></tr>
+    <tr><td class="mono">7</td><td>LED DATA</td></tr>
+    <tr><td class="mono">9, 11, 13</td><td>DAC MCP4921 por SPI: CS, SDI, SCK</td></tr>
+    <tr><td class="mono">A0–A5</td><td>6 pots, cada uno con un jack de entrada y protección de diodos</td></tr>
+    <tr><td class="mono">Salida</td><td>Jack con jumper AUD/CV y trimmer de 10k</td></tr></table></div></section>
+  <section class="panel"><h2>Montaje</h2><div class="tbl"><table>
+    <tr><th>Componente</th><th>Código</th><th>Uds</th></tr>
+    <tr><td>1K</td><td>marrón, negro, rojo, oro</td><td>8</td></tr><tr><td>10K</td><td>marrón, negro, naranja, oro</td><td>7</td></tr><tr><td>100K</td><td>marrón, negro, amarillo, oro</td><td>1</td></tr><tr><td>220</td><td>rojo, rojo, marrón, oro</td><td>6</td></tr><tr><td>890</td><td>según el manual: blanco, marrón, marrón, oro</td><td>2</td></tr>
+    <tr><td>22p</td><td>CH 22</td><td>2</td></tr><tr><td>100n</td><td>104</td><td>2</td></tr><tr><td>1uF (dibujo pequeño)</td><td>según el manual: 104</td><td>2</td></tr><tr><td>1uF poly (dibujo grande)</td><td>WIMA 0.1</td><td>2</td></tr><tr><td>10uF</td><td>ojo a la polaridad</td><td>2</td></tr><tr><td>100uF</td><td>ojo a la polaridad</td><td>1</td></tr>
+    <tr><td>1N4148</td><td>ojo a la polaridad</td><td>13</td></tr><tr><td>1N4004 / 1N4007</td><td>ojo a la polaridad</td><td>1</td></tr></table></div>
+    <ul><li>Puentear JP2 (tierra analógica con digital).</li><li>Soldar LEDs, pines JP1 ICSP, alimentación y Audio/CV, y el cristal de 16 MHz.</li><li>Zócalos mirando la muesca; después pulsadores, trimmer de 10k, 6 pots de 10k, conector de corriente, minijack estéreo y minijacks mono.</li><li>Cortar la parte trasera de los DIN-5 antes de soldarlos.</li><li>Jumpers: en POWER los dos pines de arriba; en AUDIO o CV según el uso. Colocar los integrados.</li></ul></section>
+</div>
+<section class="panel"><h2>Qué es fiel y qué no</h2>
+  <ul><li>Cada sketch está reescrito a mano en JavaScript siguiendo su lógica, con sus rarezas. No se ejecuta el .hex ni se emula el ATmega: que algo funcione aquí no demuestra que compile o funcione en la placa.</li>
+  <li>Donde el C lee fuera de un array o memoria sin inicializar, el simulador usa ceros (o marca la nota como indefinida). En la placa el resultado puede ser otro.</li>
+  <li>El motor de MidiVox Orsini usa la misma aritmética entera de 16 bits a 15625 Hz. La velocidad de su <span class="mono">loop()</span>, que marca la duración de las envolventes, es una estimación (2 ms).</li>
+  <li>El sonido de las notas MIDI (sintes y percusión) lo pone el simulador: la placa solo envía MIDI.</li></ul></section>
+</div>
+<script>
+const DATA = __DATA__;
+const FILES = __FILES__;
+</script>
+<script>
+__VM__
+</script>
+<script>
+__UI__
+</script>
+</body>
+</html>

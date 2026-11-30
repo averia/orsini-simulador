@@ -1,0 +1,12 @@
+{
+  "name": "midi_servos",
+  "order": 14,
+  "engine": "sixServos",
+  "warning": "Pensado para otra conexion: saca señal por los pines 3, 5, 6 (pulsadores) y 9, 11 (DAC). No aprietes los pulsadores de los pines 3, 5 y 6.",
+  "changes": [
+    "include <MIDI.h> cambiado por \"MIDI.h\"",
+    "quitado MIDI_CREATE_DEFAULT_INSTANCE(): la libreria 3.2 ya crea el objeto MIDI"
+  ],
+  "flash": 5662,
+  "ram": 802
+}

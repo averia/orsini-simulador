@@ -1,0 +1,13 @@
+{
+  "name": "Caja de ritmos sincronizada por MIDI clock",
+  "order": 5,
+  "engine": "drumSync",
+  "warning": null,
+  "changes": [
+    "include <Bounce.h> cambiado por \"Bounce.h\"",
+    "include <MIDI.h> cambiado por \"MIDI.h\"",
+    "libreria Bounce sustituida por app/compat/Bounce.h"
+  ],
+  "flash": 10544,
+  "ram": 1754
+}
